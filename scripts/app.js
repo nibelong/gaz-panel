@@ -52,13 +52,10 @@ IR.AddListener(IR.EVENT_TAG_CHANGE, IR.GetDevice('iRidium Server'), function(nam
     IR.Log(value);
     IR.SetVariable('Tokens.AlarmList', value);
   }else if(name === 'KNX.autowatering_alarm_low_temp'){
-    var color = getColorTextAlarm(value);
-    IR.GetPopup("garden_AutoWatering").GetItem("value_Temp 2").State(0).Color = color;
+    IR.GetPopup("garden_AutoWatering").GetItem("value_Temp 2").GetState(0).TextColor = getColorTextAlarm(value);
   }else if(name === 'autowatering_alarm_hight_temp'){
-    var color = getColorTextAlarm(value);
-    IR.GetPopup("garden_AutoWatering").GetItem("value_Temp 2").State(0).Color = color;
+    IR.GetPopup("garden_AutoWatering").GetItem("value_Temp 2").GetState(0).TextColor = getColorTextAlarm(value);
   }else if(name === 'KNX.autowatering_alarm_co2_sensor'){
-    var color = getColorTextAlarm(value);
-    IR.GetPopup("garden_AutoWatering").GetItem("CO2").State(0).Color = color;
+    IR.GetPopup("garden_AutoWatering").GetItem("CO2").GetState(0).Textolor = getColorTextAlarm(value);
   }
 });

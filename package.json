@@ -28,6 +28,7 @@
       "scripts/app.js",
       "scripts/rempte-control.js",
       "scripts/light-spa.js",
+      "scripts/light-house.js",
       "scripts/navigation-menu.js",
       "scripts/auto-watering.js",
       "scripts/ecler-player.js",

@@ -12,12 +12,9 @@ IR.AddListener(IR.EVENT_START, 0, function () {
   IR.SetVariable("Tokens.gardenMenuValue",0);
   IR.SetVariable("Tokens.serviceManuValue",0);
   IR.SetVariable("Tokens.cameraMenuValue",0)
-  IR.SetVariable("Tokens.cameraJK",0);
   IR.SetVariable("Tokens.musicSourceSelect", 2)
 
   IR.SetVariable("Tokens.musicOuputSelect",1);
-
-
 
   var defaultCamera = IR.CreateImage("Camera 1", {URI: "rtsp://admin:ArtiS7031055@192.168.66.31:554/ISAPI/Streaming/Channels/102",
     Refresh: 0,
@@ -49,7 +46,6 @@ IR.AddListener(IR.EVENT_TAG_CHANGE, IR.GetDevice('iRidium Server'), function(nam
   if (name === 'notificationMassageError') {
     showNotification(value);
   } else if (name === 'equipmentError') {
-    IR.Log(value);
     IR.SetVariable('Tokens.AlarmList', value);
   }else if(name === 'KNX.autowatering_alarm_low_temp'){
     IR.GetPopup("garden_AutoWatering").GetItem("value_Temp 2").GetState(0).TextColor = getColorTextAlarm(value);

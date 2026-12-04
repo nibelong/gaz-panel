@@ -157,26 +157,26 @@ var lastCallfunctionTime = undefined;
 
 function callTimeSelector(){
   var namesection = this.Name;
-  IR.Log(namesection)
+  IR.ShowPopup('gardenSetTime');
   var label = IR.GetItem("garden_AutoWatering").GetItem(namesection).Text;
-  IR.Log(label);
   IR.GetPopup("gardenSetTime").GetItem('nameZone').GetState(0).Text = label;
   lastCallfunctionTime = namesection;
-  var hourOn = IR.GetVariable("Drivers.iRidium Server.Modbus RTU.on_h_" + namesection);
-  var minOn = IR.GetVariable("Drivers.iRidium Server.Modbus RTU.on_m_" + namesection);
-  var hourOff = IR.GetVariable("Drivers.iRidium Server.Modbus RTU.off_h_" + namesection);
-  var minOff = IR.GetVariable("Drivers.iRidium Server.Modbus RTU.off_m_" + namesection);
+  var drv = "Drivers.iRidium Server.Modbus RTU.";
+  var hOn  = parseInt(IR.GetVariable(drv + "on_h_"  + namesection), 10) || 0;
+  var mOn  = parseInt(IR.GetVariable(drv + "on_m_"  + namesection), 10) || 0;
+  var hOff = parseInt(IR.GetVariable(drv + "off_h_" + namesection), 10) || 0;
+  var mOff = parseInt(IR.GetVariable(drv + "off_m_" + namesection), 10) || 0;
 
-  pLeft1.Position = +hourOn === 0 ? 23 : +hourOn -1
-  pLeft2.Position = +minOn === 0 ? 59 : +minOn -1
-  pRight1.Position = +hourOn === 0 ? 23 : +hourOff -1
-  pRight2.Position = +minOff === 0 ? 59 : +minOff -1
 
-  IR.SetVariable("Tokens.hourOn", hourOn );
-  IR.SetVariable("Tokens.minOn",minOn );
-  IR.SetVariable("Tokens.hourOff",hourOff );
-  IR.SetVariable("Tokens.minOff", minOff);
-  IR.ShowPopup('gardenSetTime');
+  pLeft1.Position  = (hOn  + 23) % 24;
+  pLeft2.Position  = (mOn  + 59) % 60;
+  pRight1.Position = (hOff + 23) % 24;
+  pRight2.Position = (mOff + 59) % 60;
+
+  IR.SetVariable("Tokens.hourOn", hOn );
+  IR.SetVariable("Tokens.minOn",mOn );
+  IR.SetVariable("Tokens.hourOff",hOff );
+  IR.SetVariable("Tokens.minOff", mOff);
 }
 
 
